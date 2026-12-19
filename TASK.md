@@ -63,6 +63,11 @@ Every UOKiK column, unchanged and in the same order, then:
 
 ### Also
 
+- `out/stations.jsonl`: the same rows as `stations.csv`, one JSON object per line, for use in
+  other systems: UOKiK fields with English keys, `fuels` as booleans per UOKiK column, `lat`/`lon`
+  as numbers or null, the OSM object nested under `osm` (null when unmatched), `proposed_tags` and
+  `conflicts` as objects.
+
 - `out/unmatched.csv`: the UOKiK rows with `match = none`, same columns, with the nearest OSM fuel
   station within 2 km (if any) in `notes`. These are candidates for stations missing from OSM.
 - `out/conflicts.csv`: the rows with a non-empty `conflicts`.

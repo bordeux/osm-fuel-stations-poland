@@ -35,6 +35,7 @@ low-confidence row are in [`out/summary.md`](out/summary.md).
 | [`out/summary.md`](out/summary.md)                     | Sources, counts, samples                                       |
 | [`out/tag-mapping.md`](out/tag-mapping.md)             | Which UOKiK column becomes which OSM tag, and the rules        |
 | [`out/stations.csv`](out/stations.csv)                 | Every UOKiK station with its OSM match, proposed tags, notes   |
+| [`out/stations.jsonl`](out/stations.jsonl)             | The same rows as `stations.csv`, one JSON object per line      |
 | [`out/unmatched.csv`](out/unmatched.csv)               | Stations with no match, and the nearest OSM station within 2 km |
 | [`out/conflicts.csv`](out/conflicts.csv)               | Stations where OSM already has a different value               |
 | [`out/osm_without_uokik.csv`](out/osm_without_uokik.csv) | OSM fuel stations no UOKiK row matched                       |
@@ -75,7 +76,8 @@ No geocoding service is used: the OSM address points in the same extract are the
   It is public data that anyone may use: the dataset page states the licence as
   [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) under "Restrictions on reuse".
 - OpenStreetMap: the Geofabrik Poland extract. © OpenStreetMap contributors, ODbL. The `osm_*`,
-  `lat` and `lon` columns in the CSV files are derived from it.
+  `lat` and `lon` columns in the CSV files (and the `osm`, `lat` and `lon` fields in
+  `stations.jsonl`) are derived from it.
 
 ## Run it
 
