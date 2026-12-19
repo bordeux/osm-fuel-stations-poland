@@ -914,7 +914,8 @@ def write_outputs(rows, F, taken, umeta, ometa):
           "Review files only. **Nothing has been edited in OSM.**", "",
           "## Sources", "",
           f"- UOKiK: `{umeta['file']}`, \"{umeta['date_raw']}\" = **{umeta['date']}**{age}. "
-          f"sha1 `{umeta['sha1']}`. Published on dane.gov.pl, dataset 3453: {UOKIK_SOURCE}",
+          f"sha1 `{umeta['sha1']}`. Published on dane.gov.pl, dataset 3453: {UOKIK_SOURCE} "
+          "(public data, licence listed there as CC0 1.0).",
           f"- UOKiK rows by kind: " + ", ".join(f"{k} {v}" for k, v in umeta["kinds"].items())
           + ". Only `STACJA PALIW` rows are matched.",
           f"- OSM: Geofabrik Poland extract `{ometa['pbf']}`, data up to **{ometa['timestamp']}**; "

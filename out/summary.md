@@ -4,7 +4,7 @@ Review files only. **Nothing has been edited in OSM.**
 
 ## Sources
 
-- UOKiK: `uokik-stations.xls`, "Stan aktualny na dzień 20 pażdziernika 2025 r." = **2025-10-20** (425 days old on 2026-12-19). sha1 `898648cdbac0e0efd299df7e4e76482e3ffd03e8`. Published on dane.gov.pl, dataset 3453: https://dane.gov.pl/en/dataset/3453,wykaz-stacji-paliwowych-i-zakladowych-stan-aktualn
+- UOKiK: `uokik-stations.xls`, "Stan aktualny na dzień 20 pażdziernika 2025 r." = **2025-10-20** (425 days old on 2026-12-19). sha1 `898648cdbac0e0efd299df7e4e76482e3ffd03e8`. Published on dane.gov.pl, dataset 3453: https://dane.gov.pl/en/dataset/3453,wykaz-stacji-paliwowych-i-zakladowych-stan-aktualn (public data, licence listed there as CC0 1.0).
 - UOKiK rows by kind: STACJA PALIW 8833. Only `STACJA PALIW` rows are matched.
 - OSM: Geofabrik Poland extract `poland-261218.osm.pbf`, data up to **2026-12-18T21:21:19Z**; 8781 `amenity=fuel` objects.
 - Geocoder: the OSM address points in the same extract. No geocoding service was used.
