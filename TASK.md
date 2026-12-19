@@ -181,9 +181,10 @@ write the outputs above. Sort `stations.csv` by `LP.`.
 - **Licence:** UOKiK publishes the list as public-sector information. The community (or OSM's
   licensing working group) must agree it can be used in OSM; a short written consent from UOKiK
   may be asked for. Settle this first: without it nothing goes in.
-  The dane.gov.pl dataset page lists the licence as **CC0 1.0** (portal API, read 2026-12-19),
-  and Chris confirmed on 2026-12-19 that the data is public and free for anyone to use. Quote
-  the licence in the community post; the community still has the final say on using it in OSM.
+  The dane.gov.pl dataset page states the licence as **CC0 1.0** under "Restrictions on reuse"
+  (https://creativecommons.org/publicdomain/zero/1.0/legalcode), confirmed on the page by Chris on
+  2026-12-19. Quote it in the community post; the community still has the final say on using the
+  data in OSM.
 - Post on the Polish section of community.openstreetmap.org with `summary.md`, `tag-mapping.md`
   and the CSVs, and ask how they want it applied (a MapRoulette challenge reviewed station by
   station, or a documented import from a separate account).

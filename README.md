@@ -72,7 +72,8 @@ No geocoding service is used: the OSM address points in the same extract are the
 - UOKiK: "Wykaz stacji paliwowych i zakładowych", dane.gov.pl dataset 3453:
   https://dane.gov.pl/en/dataset/3453,wykaz-stacji-paliwowych-i-zakladowych-stan-aktualn
   The copy used is in [`data/uokik-stations.xls`](data/uokik-stations.xls), unchanged.
-  It is public data that anyone may use: the dataset page lists the licence as CC0 1.0.
+  It is public data that anyone may use: the dataset page states the licence as
+  [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) under "Restrictions on reuse".
 - OpenStreetMap: the Geofabrik Poland extract. © OpenStreetMap contributors, ODbL. The `osm_*`,
   `lat` and `lon` columns in the CSV files are derived from it.
 
