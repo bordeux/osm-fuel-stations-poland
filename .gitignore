@@ -1,0 +1,6 @@
+# intermediate files: the 2 GB OSM extract and the parquet caches are rebuilt by the script
+work/
+.venv/
+__pycache__/
+*.pyc
+.DS_Store

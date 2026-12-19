@@ -1,0 +1,16 @@
+[project]
+name = "osm-fuel-stations-poland"
+version = "0.1.0"
+description = "Match the UOKiK list of fuel stations in Poland to OpenStreetMap objects (review files only, no OSM edits)"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "xlrd>=2.0",
+    "osmium>=4.0",
+    "shapely>=2.0",
+    "pandas>=2.2",
+    "pyarrow>=16",
+    "numpy>=1.26",
+]
+
+[tool.uv]
+package = false
