@@ -833,38 +833,47 @@ def write_csv(path: Path, cols: list, recs: list):
     log(f"wrote {path.relative_to(ROOT)} ({len(recs)} rows)")
 
 
-def kv(s: str) -> dict:
-    return dict(t.split("=", 1) for t in s.split(";") if t)
+MARKER = {"high": "#2e9e4f", "medium": "#e6a100", "low": "#d6453d"}
 
 
-def write_jsonl(path: Path, recs: list, header: list):
-    """The same rows as stations.csv, one JSON object per line, typed and nested."""
+def write_geojson(path: Path, recs: list, header: list):
+    """The same rows as stations.csv as GeoJSON: one point per matched station, coloured by
+    confidence (GitHub shows the file as a map and the properties in a popup). Unmatched rows
+    are kept with a null geometry, so the file still holds every UOKiK station."""
     with open(path, "w", encoding="utf-8") as fh:
-        for o in recs:
+        fh.write('{"type": "FeatureCollection", "features": [\n')
+        for i, o in enumerate(recs):
             m = o["match"] != "none"
-            fh.write(json.dumps({
+            props = {
                 "lp": int(o["LP."]),
-                "kind": o["RODZAJ PODMIOTU"],
                 "operator": o["NAZWA"],
                 "address": o["ADRES"],
                 "town": o["MIEJSCOWOŚĆ"],
                 "postcode": o["KOD POCZTOWY"],
                 "voivodeship": o["WOJEWÓDZTWO"],
                 "county": o["POWIAT"],
-                "fuels": {c: o[c].strip().upper() == "X" for c in header[8:]},
-                "lat": float(o["lat"]) if m else None,
-                "lon": float(o["lon"]) if m else None,
-                "osm": {"type": o["osm_type"], "id": int(o["osm_id"]), "url": o["osm_url"],
-                        "name": o["osm_name"], "brand": o["osm_brand"],
-                        "operator": o["osm_operator"], "fuel_tags": kv(o["osm_fuel_now"])} if m else None,
+                "fuels": ", ".join(c for c in header[8:] if o[c].strip().upper() == "X"),
                 "match": o["match"],
                 "confidence": o["confidence"] or None,
+                "proposed_tags": o["proposed_tags"].replace(";", "; "),
+                "conflicts": o["conflicts"].replace(";", "; "),
+                "osm_fuel_now": o["osm_fuel_now"].replace(";", "; "),
+                "osm_url": o["osm_url"] or None,
+                "osm_name": o["osm_name"],
+                "osm_brand": o["osm_brand"],
+                "osm_operator": o["osm_operator"],
                 "distance_m": int(o["distance_m"]) if o["distance_m"] else None,
-                "proposed_tags": kv(o["proposed_tags"]),
-                "conflicts": kv(o["conflicts"]),
                 "notes": o["notes"],
-            }, ensure_ascii=False) + "\n")
-    log(f"wrote {path.relative_to(ROOT)} ({len(recs)} rows)")
+            }
+            if m:
+                props.update({"marker-color": MARKER[o["confidence"]], "marker-symbol": "fuel",
+                              "marker-size": "small"})
+            feat = {"type": "Feature",
+                    "geometry": {"type": "Point", "coordinates": [float(o["lon"]), float(o["lat"])]} if m else None,
+                    "properties": props}
+            fh.write(json.dumps(feat, ensure_ascii=False) + (",\n" if i + 1 < len(recs) else "\n"))
+        fh.write("]}\n")
+    log(f"wrote {path.relative_to(ROOT)} ({len(recs)} features)")
 
 
 TAG_MAPPING_MD = """# Tag mapping: UOKiK fuel columns to OSM tags
@@ -907,7 +916,7 @@ def write_outputs(rows, F, taken, umeta, ometa):
     cols = header + EXTRA
     recs = [out_row(r, F, header) for r in sorted(rows, key=lambda r: r["_lp"])]
     write_csv(OUT / "stations.csv", cols, recs)
-    write_jsonl(OUT / "stations.jsonl", recs, header)
+    write_geojson(OUT / "stations.geojson", recs, header)
     write_csv(OUT / "unmatched.csv", cols, [o for o in recs if o["match"] == "none"])
     write_csv(OUT / "conflicts.csv", cols, [o for o in recs if o["conflicts"]])
     free = [{"osm_type": f["osm_type"], "osm_id": f["osm_id"], "lat": f"{f['lat']:.7f}",

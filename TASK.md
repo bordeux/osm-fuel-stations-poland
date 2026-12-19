@@ -63,11 +63,13 @@ Every UOKiK column, unchanged and in the same order, then:
 
 ### Also
 
-- `out/stations.jsonl`: the same rows as `stations.csv`, one JSON object per line, for use in
-  other systems: UOKiK fields with English keys, `fuels` as booleans per UOKiK column, `lat`/`lon`
-  as numbers or null, the OSM object nested under `osm` (null when unmatched), `proposed_tags` and
-  `conflicts` as objects.
-
+- `out/stations.geojson`: the same rows as `stations.csv` as a GeoJSON FeatureCollection, for a
+  map preview on GitHub and for use in other systems. One feature per UOKiK row, one per line:
+  a point at the matched OSM object, coloured by confidence (`marker-color`: green high, orange
+  medium, red low), or a null geometry when unmatched. Flat properties: the UOKiK fields with
+  English keys, `fuels` (the UOKiK columns marked `X`), `match`, `confidence`, `proposed_tags`,
+  `conflicts`, `osm_fuel_now`, `osm_url`, `osm_name`, `osm_brand`, `osm_operator`, `distance_m`,
+  `notes`.
 - `out/unmatched.csv`: the UOKiK rows with `match = none`, same columns, with the nearest OSM fuel
   station within 2 km (if any) in `notes`. These are candidates for stations missing from OSM.
 - `out/conflicts.csv`: the rows with a non-empty `conflicts`.

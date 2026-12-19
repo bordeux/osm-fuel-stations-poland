@@ -64,7 +64,7 @@ Stages run in order and cache their results in `work/`, keyed by a stamp of thei
    postcode centres.
 5. `match`: `address`, then `address_near` (150 m, or 150-300 m when the brand agrees), then
    `brand_near`. One OSM object takes at most one UOKiK row.
-6. `write_outputs`: CSV, JSONL, `summary.md`, `tag-mapping.md`, and the sanity checks.
+6. `write_outputs`: CSV, GeoJSON, `summary.md`, `tag-mapping.md`, and the sanity checks.
 
 Changing address parsing changes which address points stage 4 keeps; its stamp covers that, so
 a rerun rebuilds it automatically.
@@ -76,7 +76,7 @@ a rerun rebuilds it automatically.
 - Rerun the pipeline and commit the regenerated `out/` files together with the code.
 - Check the last lines of `work/run.log`: matched + unmatched must equal the UOKiK row count,
   and duplicate OSM ids must be 0. The script asserts both.
-- Keep `stations.csv` and `stations.jsonl` carrying the same rows.
+- Keep `stations.csv` and `stations.geojson` carrying the same rows.
 - New brands go in the `BRANDS` table; unknown operators have no brand and can neither agree
   nor disagree.
 
